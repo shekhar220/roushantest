@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Class 10 IT Quiz - Writer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 20px;
+        }
+        .quiz-box {
+            background: #ffffff;
+            padding: 20px;
+            max-width: 700px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+        }
+        .question {
+            margin-bottom: 15px;
+        }
+        button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #result {
+            font-weight: bold;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="quiz-box">
+    <h2>Class X – IT (402)<br>Topic: Writer</h2>
+
+    <form id="quizForm">
+
+        <div class="question">
+            <p>1. Writer is an example of:</p>
+            <input type="radio" name="q1" value="a"> Spreadsheet software<br>
+            <input type="radio" name="q1" value="b"> Presentation software<br>
+            <input type="radio" name="q1" value="c"> Word processing software<br>
+            <input type="radio" name="q1" value="d"> Database software
+        </div>
+
+        <div class="question">
+            <p>2. Which shortcut key is used to save a document?</p>
+            <input type="radio" name="q2" value="a"> Ctrl + P<br>
+            <input type="radio" name="q2" value="b"> Ctrl + S<br>
+            <input type="radio" name="q2" value="c"> Ctrl + A<br>
+            <input type="radio" name="q2" value="d"> Ctrl + Z
+        </div>
+
+        <div class="question">
+            <p>3. The default file extension of Writer document is:</p>
+            <input type="radio" name="q3" value="a"> .doc<br>
+            <input type="radio" name="q3" value="b"> .xls<br>
+            <input type="radio" name="q3" value="c"> .odt<br>
+            <input type="radio" name="q3" value="d"> .ppt
+        </div>
+
+        <div class="question">
+            <p>4. Which option is used to change page orientation?</p>
+            <input type="radio" name="q4" value="a"> Format → Character<br>
+            <input type="radio" name="q4" value="b"> Insert → Table<br>
+            <input type="radio" name="q4" value="c"> Format → Page Style<br>
+            <input type="radio" name="q4" value="d"> Tools → Options
+        </div>
+
+        <div class="question">
+            <p>5. Which feature checks spelling errors?</p>
+            <input type="radio" name="q5" value="a"> Thesaurus<br>
+            <input type="radio" name="q5" value="b"> AutoText<br>
+            <input type="radio" name="q5" value="c"> Spell Check<br>
+            <input type="radio" name="q5" value="d"> Find & Replace
+        </div>
+
+        <button type="button" onclick="checkAnswers()">Submit</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function checkAnswers() {
+    let score = 0;
+
+    const answers = {
+        q1: "c",
+        q2: "b",
+        q3: "c",
+        q4: "c",
+        q5: "c"
+    };
+
+    for (let q in answers) {
+        let selected = document.querySelector('input[name="' + q + '"]:checked');
+        if (selected && selected.value === answers[q]) {
+            score++;
+        }
+    }
+
+    document.getElementById("result").innerHTML =
+        "Assessment Completed. Your Score: " + score + " / 5";
+}
+</script>
+
+</body>
+</html>
